@@ -139,7 +139,7 @@ function createApp({ database = createDatabase(), paymentProcessor = processPaym
     }
 
     try {
-      const payment = await paymentProcessor({ orderId: order.id, amount: order.total });
+      const payment = paymentProcessor({ orderId: order.id, amount: order.total });
 
       if (!payment.success) {
         return res.status(502).json({ error: "Payment was declined" });
