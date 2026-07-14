@@ -114,8 +114,8 @@ function createApp({ database = createDatabase(), paymentProcessor = processPaym
     }
 
     const result = database
-      .prepare("DELETE FROM orders WHERE id = ? AND user_id = ?")
-      .run(orderId, req.user.id);
+      .prepare("DELETE FROM orders WHERE id = ?")
+      .run(orderId);
 
     if (result.changes === 0) {
       return res.status(404).json({ error: "Order not found" });
