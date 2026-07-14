@@ -19,7 +19,7 @@ async function createOrder(app, userId = 1) {
 test("health endpoint reports success", async () => {
   const response = await request(createApp()).get("/health");
   assert.equal(response.status, 200);
-  assert.deepEqual(response.body, { status: "ok" });
+  assert.deepEqual(response.body, { status: "ok", version: "1.0.0" });
 });
 
 test("profile response never exposes the stored password", async () => {

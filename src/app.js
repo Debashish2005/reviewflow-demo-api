@@ -10,7 +10,7 @@ function createApp({ database = createDatabase(), paymentProcessor = processPaym
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/health", (req, res) => {
-    res.json({ status: "ok" });
+    res.json({ status: "ok", version: "1.0.0" });
   });
 
   app.get("/users/me", authenticate, (req, res) => {
