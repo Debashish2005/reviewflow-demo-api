@@ -8,7 +8,7 @@ function createAuthenticate(database) {
     }
 
     const user = database
-      .prepare("SELECT id, name, email FROM users WHERE id = ?")
+      .prepare("SELECT * FROM users WHERE id = ?")
       .get(userId);
 
     if (!user) {
