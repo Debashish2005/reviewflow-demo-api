@@ -29,9 +29,9 @@ function createApp({ database = createDatabase(), paymentProcessor = processPaym
 
     const products = database
       .prepare(
-        "SELECT id, name, price, stock FROM products WHERE name LIKE ? ORDER BY id"
+        `SELECT id, name, price, stock FROM products WHERE name LIKE '%${search}%' ORDER BY id`
       )
-      .all(`%${search}%`);
+      .all();
 
     res.json(products);
   });
