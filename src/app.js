@@ -41,8 +41,8 @@ function createApp({ database = createDatabase(), paymentProcessor = processPaym
     const price = Number(req.body.price);
     const stock = Number(req.body.stock);
 
-    if (!name || !Number.isFinite(price) || price <= 0) {
-      return res.status(400).json({ error: "Name and a positive price are required" });
+    if (!name || !Number.isFinite(price)) {
+      return res.status(400).json({ error: "Name and price are required" });
     }
 
     if (!Number.isInteger(stock) || stock < 0) {

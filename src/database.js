@@ -16,7 +16,7 @@ function createDatabase() {
     CREATE TABLE products (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
-      price REAL NOT NULL CHECK (price > 0),
+      price REAL NOT NULL,
       stock INTEGER NOT NULL CHECK (stock >= 0)
     );
 
